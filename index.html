@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Funny Prank 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffd6ec,#fff5fb);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+.page{
+display:none;
+width:90%;
+max-width:420px;
+background:rgba(255,255,255,.75);
+backdrop-filter:blur(18px);
+padding:35px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 10px 35px rgba(255,105,180,.25);
+animation:fade .5s;
+position:relative;
+}
+
+.page.active{
+display:block;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:scale(.9);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+h1{
+color:#ff4fa3;
+margin-bottom:15px;
+}
+
+h2{
+color:#ff4fa3;
+margin-bottom:15px;
+}
+
+p{
+font-size:18px;
+margin-bottom:25px;
+color:#444;
+}
+
+button{
+padding:12px 30px;
+margin:10px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+font-size:18px;
+font-weight:bold;
+transition:.3s;
+}
+
+.yes{
+background:#ff4fa3;
+color:white;
+}
+
+.yes:hover{
+transform:scale(1.08);
+}
+
+.no{
+background:white;
+color:#444;
+border:2px solid #ddd;
+position:relative;
+}
+
+.msg{
+margin-top:15px;
+font-size:22px;
+font-weight:bold;
+color:#ff0077;
+}
+
+.heart{
+position:fixed;
+font-size:25px;
+opacity:.6;
+animation:fall linear infinite;
+}
+
+.heart:nth-child(1){
+left:10%;
+animation-duration:8s;
+}
+
+.heart:nth-child(2){
+left:35%;
+animation-duration:10s;
+animation-delay:2s;
+}
+
+.heart:nth-child(3){
+left:60%;
+animation-duration:7s;
+animation-delay:4s;
+}
+
+.heart:nth-child(4){
+left:85%;
+animation-duration:9s;
+animation-delay:1s;
+}
+
+@keyframes fall{
+
+0%{
+transform:translateY(-100px);
+}
+
+100%{
+transform:translateY(120vh);
+}
+
+}
+
+.donkey{
+font-size:100px;
+animation:bounce 1s infinite;
+}
+
+@keyframes bounce{
+
+0%,100%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-15px);
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="heart">💖</div>
+<div class="heart">💕</div>
+<div class="heart">💗</div>
+<div class="heart">💞</div>
+
+<!-- PAGE 1 -->
+
+<div class="page active" id="page1">
+
+<h1>💖 Hey Bestie 💖</h1>
+
+<p>
+I have something to ask you... 🤭
+</p>
+
+<button class="yes" onclick="showPage(2)">
+Start ➜
+</button>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="page" id="page2">
+
+<h2>
+Will you answer honestly? 🥺
+</h2>
+
+<button class="yes"
+onclick="showPage(3)">
+YES 💖
+</button>
+
+<button
+class="no"
+id="no1"
+onclick="hideNo(1)">
+NO 🖤
+</button>
+
+<div
+class="msg"
+id="msg1">
+</div>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div class="page" id="page3">
+
+<h2>
+🐾 Are you an animal? 🐾
+</h2>
+
+<p>
+Answer honestly 😏
+</p>
+
+<button
+class="yes"
+onclick="showPage(4)">
+YES 💖
+</button>
+
+<button
+class="no"
+id="no2"
+onmouseover="moveNo(this)"
+onclick="moveNo(this)">
+NO 🖤
+</button>
+
+<div
+class="msg"
+id="msg2">
+</div>
+
+</div>
+
+<!-- PAGE 4 -->
+
+<div class="page" id="page4">
+
+<div class="donkey">
+🫏
+</div>
+
+<h1>
+😂 GOT YOU! 😂
+</h1>
+
+<p>
+Congratulations!!<br><br>
+
+You are officially a
+
+<b>DONKEY</b>
+
+🤣🤣🤣
+</p>
+
+<button
+class="yes"
+onclick="showPage(5)">
+Continue ➜
+</button>
+
+</div>
+
+<!-- PAGE 5 -->
+
+<div class="page" id="page5">
+
+<h1>
+🎉 Thank You 🎉
+</h1>
+
+<p>
+😂😂 Thanks for playing! ❤️
+<br><br>
+You're the best friend ever!
+</p>
+
+<button
+class="yes"
+onclick="showPage(1)">
+Play Again 💖
+</button>
+
+</div>
+<script>
+
+function showPage(page){
+
+document.querySelectorAll(".page").forEach(function(p){
+
+p.classList.remove("active");
+
+});
+
+document.getElementById("page"+page).classList.add("active");
+
+if(page==4){
+createConfetti();
+}
+
+}
+
+// First NO button disappears
+function hideNo(num){
+
+document.getElementById("no"+num).style.display="none";
+
+document.getElementById("msg"+num).innerHTML=
+"😂😂😂 No isn't an option! Click YES 🤣🤣🤣";
+
+}
+
+// Second NO button runs away
+function moveNo(btn){
+
+let x=Math.random()*220-110;
+
+let y=Math.random()*140-70;
+
+btn.style.transform=
+`translate(${x}px,${y}px)`;
+
+document.getElementById("msg2").innerHTML=
+"🤣 Catch me if you can! Click YES 😂";
+
+}
+
+// Confetti
+
+function createConfetti(){
+
+for(let i=0;i<80;i++){
+
+let c=document.createElement("div");
+
+c.innerHTML=["🎉","✨","💖","💕","🌸"][Math.floor(Math.random()*5)];
+
+c.style.position="fixed";
+
+c.style.left=Math.random()*100+"vw";
+
+c.style.top="-20px";
+
+c.style.fontSize=(20+Math.random()*20)+"px";
+
+c.style.transition="all 4s linear";
+
+document.body.appendChild(c);
+
+setTimeout(()=>{
+
+c.style.top="110vh";
+
+c.style.transform=`rotate(${Math.random()*720}deg)`;
+
+},50);
+
+setTimeout(()=>{
+
+c.remove();
+
+},4200);
+
+}
+
+}
+</script>
+
+<style>
+
+/* Extra glow effects */
+.yes{
+box-shadow:0 0 15px rgba(255,79,163,.6);
+}
+
+.page{
+border:2px solid rgba(255,79,163,.2);
+}
+
+/* Floating hearts animation enhancement */
+.heart{
+z-index:-1;
+}
+
+/* Small shake effect for fun */
+@keyframes shake{
+0%{transform:translate(0)}
+25%{transform:translate(-2px,2px)}
+50%{transform:translate(2px,-2px)}
+75%{transform:translate(-2px,-2px)}
+100%{transform:translate(0)}
+}
+
+.page.active{
+animation:fade .5s, shake .3s;
+}
+
+</style>
+
+</body>
+</html>
